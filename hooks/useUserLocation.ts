@@ -22,6 +22,11 @@ export default function useUserLocation() {
           if (alive) setStatus('denied');
           return;
         }
+        const pos = await Location.getCurrentPositionAsync({});
+        if (alive) {
+          setCoords({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
+          setStatus('granted');
+        }
       } catch (e) {
         if (alive) setStatus('denied');
       }
