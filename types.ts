@@ -15,6 +15,11 @@ export interface Cafe {
   ratingCounts: number[];
 }
 
+// A cafe plus its distance (km) from the user, once the location is known
+export interface CafeWithDistance extends Cafe {
+  km?: number | null;
+}
+
 // Screens inside the stack of the first tab
 export type RootStackParamList = {
   Home: undefined;

@@ -16,6 +16,7 @@ import ProgressBar from '../components/ProgressBar';
 import SkeletonCard from '../components/SkeletonCard';
 import { TAGS } from '../data/cafes';
 import { fetchCafesPage } from '../services/api';
+import useUserLocation from '../hooks/useUserLocation';
 import { useFavorites } from '../context/FavoritesContext';
 import { colors, radius, space } from '../theme';
 import type { Cafe, RootStackParamList } from '../types';
@@ -25,6 +26,7 @@ type SortBy = 'rating' | 'name';
 
 export default function HomeScreen({ navigation }: HomeProps) {
   const { isFavorite, toggle } = useFavorites();
+  const { coords } = useUserLocation();
 
   const [cafes, setCafes] = useState<Cafe[]>([]);
   const [loading, setLoading] = useState(true); // true until the first page arrives
@@ -101,6 +103,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
 
   const header = (
     <View style={styles.header}>
+      <Text>{JSON.stringify(coords)}</Text>
       {progress < 1 && (
         <View style={{ gap: 6 }}>
           <ProgressBar value={progress} />
